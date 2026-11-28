@@ -69,6 +69,91 @@ NOTICE_CSS = (".low-label{margin:0 0 10px;text-align:center;font-weight:700;lett
               "background-size:contain;background-repeat:no-repeat;background-position:center}")
 BANNER_CSS = (".banner{margin:0 0 20px;padding:12px 18px;border:1px solid var(--accent);border-radius:var(--radius);background:var(--card);font-size:17px;text-align:center}"
               ".banner[hidden],.banner .copied[hidden]{display:none}.banner{cursor:pointer}.banner .pill{display:flex;width:fit-content;align-items:center;gap:10px;margin:8px auto 0;padding:2px 12px 2px 6px;vertical-align:middle;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.06);font-size:14px;font-weight:600}.banner .rw{display:inline-flex;align-items:center;gap:4px}.banner .sh{position:relative;display:inline-block;width:30px;height:27px}.banner .sh img{position:absolute}.banner .sh img:first-child{inset:0;width:100%;height:100%}.banner .sh .sp{width:18px;height:18px;left:6px;top:4.5px;border-radius:50%}.banner .rw>img{width:22px;height:22px;object-fit:contain}.banner .copied{color:var(--accent)}.banner b{color:var(--accent);letter-spacing:.06em}")
+REFERRAL_CODE = 'DUG-38-VAT'
+REFERRAL_CSS = (
+    '/*ref*/.referral{margin:0 0 20px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);max-width:420px}'
+    '.referral:hover,.referral[open]{border-color:#ffc107}'
+    '.referral>summary{display:flex;align-items:center;gap:10px;padding:8px 14px;cursor:pointer;list-style:none;font-size:14px}'
+    '.referral>summary::-webkit-details-marker{display:none}'
+    '.referral>summary::after{content:"\\25B8";margin-left:auto;color:var(--muted)}.referral[open]>summary::after{content:"\\25BE"}'
+    '.referral .rl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}'
+    '.referral .rc,.referral li b{cursor:copy}.referral .rc{font-weight:700;letter-spacing:.12em;color:#ffc107}'
+    '.referral ol{margin:0;padding:4px 16px 14px 44px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.4}'
+    '.referral li::marker{color:var(--muted)}.referral li b{color:#ffc107;letter-spacing:.08em}'
+    '.copied-pill{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:8px 18px;border-radius:999px;background:#ffc107;color:#111;'
+    'font-size:14px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.5);pointer-events:none;z-index:10}.copied-pill[hidden]{display:none}/*endref*/')
+REFERRAL_HTML = (
+    f'<!--ref--><details class="referral"><summary><span class="rl">Referral code</span><span class="rc" title="Click to copy">{REFERRAL_CODE}</span></summary>'
+    '<ol><li>Go to the Home Screen</li><li>Gear icon &gt; open Settings</li><li>Press &ldquo;REFER A FRIEND&rdquo;</li>'
+    f'<li>Referral Code: <b title="Click to copy">{REFERRAL_CODE}</b></li></ol></details><span class="copied-pill" hidden>Code copied</span>'
+    '<script>(function(){var pill=document.querySelector(".copied-pill"),t;'
+    'function done(){pill.hidden=false;clearTimeout(t);t=setTimeout(function(){pill.hidden=true},1600)}'
+    'function copy(code){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,fallback)}else fallback();'
+    'function fallback(){var a=document.createElement("textarea");a.value=code;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();'
+    'try{document.execCommand("copy")}catch(e){}a.remove();done()}}'
+    'document.querySelectorAll(".referral .rc,.referral li b").forEach(function(el){el.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();copy(el.textContent)})})})()</script><!--endref-->')
+
+
+VIEWER_MQ = '(min-width:1000px) and (pointer:fine)'   # desktop with a mouse: split view; anything else: Raidman in a new tab
+VIEWER_CSS = (
+    '/*view*/.newtab{position:relative;z-index:2;flex:none;align-self:center;padding:2px 8px;border:1px solid var(--border);border-radius:999px;'
+    'font-size:12px;color:var(--muted);text-decoration:none;white-space:nowrap}.newtab:hover{color:var(--accent);border-color:var(--accent)}'
+    '#viewer{display:none}'
+    '@media ' + VIEWER_MQ + '{'
+    'body.viewing{display:flex;height:100vh;overflow:hidden}'
+    'body.viewing>main{flex:0 0 560px;width:560px;max-width:none;margin:0;overflow-y:auto}'
+    'body.viewing #viewer{display:flex;flex:1;min-width:0;flex-direction:column;border-left:1px solid var(--border)}'
+    '#viewer .vbar{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--border);font-size:14px}'
+    '#viewer .vtitle{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    '#viewer .vbar a{color:var(--muted);text-decoration:none;white-space:nowrap}#viewer .vbar a:hover{color:var(--accent)}'
+    '#viewer .vclose{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}#viewer .vclose:hover{color:var(--fg)}'
+    '#viewer iframe{flex:1;width:100%;border:0;background:#fff}'
+    '.card.viewing-now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}}/*endview*/')
+VIEWER_HTML = (
+    '<!--view--><aside id="viewer"><div class="vbar"><span class="vtitle"></span>'
+    '<a class="vopen" target="_blank" rel="noopener">Open in new tab &#8599;</a><button class="vclose" title="Close">&#10005;</button></div>'
+    '<iframe title="Raidman replay" allow="fullscreen"></iframe></aside>'
+    '<script>(function(){var mq=window.matchMedia("' + VIEWER_MQ + '"),v=document.getElementById("viewer"),f=v.querySelector("iframe"),cur=null;'
+    'function close(){document.body.classList.remove("viewing");f.removeAttribute("src");if(cur)cur.classList.remove("viewing-now");cur=null}'
+    'v.querySelector(".vclose").onclick=close;'
+    'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("viewing"))close()});'
+    'document.querySelector("main").addEventListener("click",function(e){'
+    'var a=e.target.closest("a[href^=\\"https://tacticus-raidman.com/\\"]");'
+    'if(!a||a.classList.contains("newtab")||!mq.matches||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;'
+    'e.preventDefault();var card=a.closest(".card"),t=card&&card.querySelector(".card-title");'
+    'if(cur)cur.classList.remove("viewing-now");cur=card;if(card)card.classList.add("viewing-now");'
+    'v.querySelector(".vtitle").textContent=t?t.textContent:"Replay";v.querySelector(".vopen").href=a.href;'
+    'document.body.classList.add("viewing");if(f.getAttribute("src")!==a.href)f.src=a.href});'
+    'mq.addEventListener("change",function(){if(!mq.matches)close()})})()</script><!--endview-->')
+
+
+def add_viewer(page):
+    """On a page whose cards link to Raidman replays: desktop opens a replay in a side panel (an iframe next to a narrowed
+    list), every card gets an "open in new tab" button, and phones/tablets open Raidman in a new tab. Replaces an earlier copy."""
+    page = re.sub(r'<!--view-->.*?<!--endview-->', '', page, flags=re.S)
+    page = re.sub(r'/\*view\*/.*?/\*endview\*/', '', page, flags=re.S)
+    page = re.sub(r'<a class="newtab"[^>]*>.*?</a>', '', page)
+    if 'href="https://tacticus-raidman.com/' not in page:
+        return page
+
+    def targeted(match):   # every Raidman link opens a new tab unless the split view takes it
+        tag = re.sub(r' target="[^"]*"| rel="[^"]*"', '', match.group(0))
+        return tag[:-1] + ' target="_blank" rel="noopener">'
+    page = re.sub(r'<a [^>]*href="https://tacticus-raidman\.com/[^"]*"[^>]*>', targeted, page)
+    page = re.sub(r'(<a class="card-title" href="(https://tacticus-raidman\.com/[^"]*)"[^>]*>.*?</a>)',
+                  lambda m: m.group(1) + f'<a class="newtab" href="{m.group(2)}" target="_blank" rel="noopener" title="Open in a new tab">&#8599; New tab</a>', page)
+    page = page.replace('</style>', VIEWER_CSS + '</style>', 1)
+    return page.replace('</body>', VIEWER_HTML + '</body>', 1)
+
+
+def add_referral(page):
+    """Put the referral card under the page's <header> and its CSS in the first <style>, replacing any earlier copy."""
+    page = re.sub(r'<!--ref-->.*?<!--endref-->', '', page, flags=re.S)
+    page = re.sub(r'/\*ref\*/.*?/\*endref\*/', '', page, flags=re.S)
+    page = page.replace('</header>', '</header>' + REFERRAL_HTML, 1)
+    return page.replace('</style>', REFERRAL_CSS + '</style>', 1)
+
+
 PAGE_CSS = """
 :root{--bg:oklch(14.1% .005 285.8);--card:oklch(21% .006 285.9);--border:oklch(100% 0 0/.1);--fg:oklch(98.5% 0 0);
   --muted:oklch(70.5% .015 286);--accent:oklch(70% .17 255);--radius:.625rem}
@@ -1125,6 +1210,7 @@ def build_page(cfg, replays_dir, assets_dir, csv_path, out_dir):
                                            os.path.join(assets_dir, 'text_assets', 'GameConfig'), out_dir)
     battle_count = (sum(1 for _, _, card in cards + alt_cards if not card.startswith(('<div class="card powerups"', '<div class="card distractions')))
                     + sum(len(v) for v in failed.values()))
+    cfg['_roster'] = roster_html
     cfg['_meta'] = {'replays': battle_count, 'recorded': max((recorded_at(replays[i]) for i in latest.values()), default=0)}
     print(f'{battle_count} replays ({skipped} earlier attempts at the same battle left out)')
     if failed:
@@ -1269,11 +1355,54 @@ def update_site_index(site_dir, cfg):
     meta = cfg.get('_meta', {})
     pages[cfg['page']] = {'page': cfg['page'], 'title': cfg['title'], 'author': cfg.get('author', ''),
                           'category': cfg.get('category', ''), 'replays': meta.get('replays', 0), 'recorded': meta.get('recorded', 0),
-                          'icons': cfg.get('_index_icons', []),
-                          'group': cfg.get('group', ''), 'group_label': cfg.get('group_label', ''), 'group_order': cfg.get('group_order', 0)}
+                          'icons': cfg.get('_index_icons', []), 'roster': cfg.get('_roster', ''),
+                          'group': cfg.get('group', ''), 'group_text': cfg.get('group_text', ''), 'group_label': cfg.get('group_label', ''), 'group_order': cfg.get('group_order', 0)}
     with open(path, 'w') as f:
         json.dump(pages, f, indent=1, sort_keys=True)
     write_site_index(site_dir)
+
+
+def group_slug(name):
+    return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+
+
+def imgs_to_backgrounds(fragment):
+    """The page CSS draws images as <i> with a background (see make_self_contained); do the same for a fragment whose
+    <img src> already points into assets/img/."""
+    def swap(match):
+        attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', match.group(1)))
+        out = f'<i class="{attrs.get("class", "")}" role="img" style="background-image:url({attrs["src"]})"'
+        for key, attr in (('alt', 'aria-label'), ('title', 'title')):
+            if key in attrs:
+                out += f' {attr}="{attrs[key]}"'
+        return out + '></i>'
+    return re.sub(r'<img\b([^>]*)>', swap, fragment)
+
+
+def write_group_page(site_dir, name, members):
+    """<site_dir>/<slug>.html: one card per page in the group (its label, replay count, and the characters it used)."""
+    cards = ''.join(
+        f'<a class="entry" href="{html.escape(p["page"])}"><span class="name">{html.escape(p.get("group_label") or p["title"])}</span>'
+        f'<span class="count">{p["replays"]} replays</span>'
+        + (f'<p class="blurb">{html.escape(p["group_text"])}</p>' if p.get('group_text') else '')
+        + (f'<div class="roster-box"><div class="team">{imgs_to_backgrounds(p["roster"])}</div></div>' if p.get('roster') else '') + '</a>'
+        for p in members)
+    css = PAGE_CSS + (
+        '.list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:20px}'
+        '.entry{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--card);border:1px solid var(--border);'
+        'border-radius:var(--radius);padding:14px 18px;color:inherit;text-decoration:none;transition:border-color .15s}'
+        '.entry:hover{border-color:var(--accent)}.entry .name{font-size:17px;font-weight:600}.entry .count{font-size:13px;color:var(--muted)}'
+        '.blurb{flex:1 1 100%;margin:4px 0 0;line-height:1.55;color:var(--muted);font-size:15px}'
+        '.roster-box{flex:1 1 100%;margin-top:10px}.roster-box .team{flex-wrap:wrap;row-gap:12px;align-items:flex-start}'
+        + ''.join(f'.halo-{i}{{border-radius:50%;box-shadow:0 0 8px 3px {color}}}' for i, (_, color) in enumerate(QUEST_TIERS)) +
+        '.back{font-size:13px;color:var(--muted);text-decoration:none}.back:hover{color:var(--accent)}')
+    page = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(name)}</title>'
+            '<link rel="stylesheet" href="assets/fonts.css">'
+            f'<style>{css}</style></head><body><main><header><a class="back" href="index.html">&larr; All replays</a>'
+            f'<h1>{html.escape(name)}</h1></header><div class="list">{cards}</div></main></body></html>')
+    with open(os.path.join(site_dir, group_slug(name) + '.html'), 'w') as f:
+        f.write(add_referral(page))
 
 
 def write_site_index(site_dir):
@@ -1295,14 +1424,13 @@ def write_site_index(site_dir):
 
         def grouped(name, members):
             members = sorted(members, key=lambda p: (p.get('group_order', 0), p['title']))
-            links = ''.join(f'<a class="sub" href="{html.escape(p["page"])}"><b>{html.escape(p.get("group_label") or p["title"])}</b>'
-                            f'<span>{p["replays"]} replays</span></a>' for p in members)
-            return (f'<details class="entry group"><summary><span class="name">{html.escape(name)}</span>'
+            write_group_page(site_dir, name, members)
+            return (f'<a class="entry" href="{group_slug(name)}.html"><span class="name">{html.escape(name)}</span>'
                     + (f'<span class="by">by {html.escape(members[0]["author"])}</span>' if members[0].get('author') else '')
-                    + f'<span class="count">{len(members)} tiers, {sum(p["replays"] for p in members)} replays</span>'
-                    + icon_rows(members[0]) + f'</summary><div class="subs">{links}</div></details>')
+                    + f'<span class="count">{len(members)} replay lists, {sum(p["replays"] for p in members)} replays</span>'
+                    + icon_rows(members[0]) + '</a>')
 
-        # Pages sharing a "group" within a category fold into one expandable entry (two clicks: open it, pick a page).
+        # Pages sharing a "group" within a category fold into one card that opens a page of its own listing each page.
         items = {}
         for p in (p for p in pages if page_category(p) == heading):
             key = ('g', p['group']) if p.get('group') else ('p', p['page'])
@@ -1342,7 +1470,7 @@ def write_site_index(site_dir):
             '<link rel="stylesheet" href="assets/fonts.css">'
             f'<style>{css}</style></head><body><main><header><h1>Tacticus replays</h1></header>{"".join(sections)}</main></body></html>')
     with open(os.path.join(site_dir, 'index.html'), 'w') as f:
-        f.write(page)
+        f.write(add_referral(page))
 
 
 def main(config_path):
@@ -1362,12 +1490,13 @@ def main(config_path):
                 src = html.unescape(match.group(2))
                 data, mime = image_bytes(os.path.join(work_dir, src), src.split('/')[0])
                 return f'{match.group(1)}assets/img/{store_site_image(site_dir, data, mime)}"'
+            cfg['_roster'] = re.sub(r'(<img\b[^>]*?src=")([^"]*)"', site_img, cfg.get('_roster', ''))
             cfg['_index_icons'] = [[re.sub(r'(<img\b[^>]*?src=")([^"]*)"', site_img, f) for f in row] for row in cfg.get('_index_icons', [])]
     out_dir = site_dir or path('out_dir')
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, cfg['page'] if site_dir else 'index.html')
     with open(out_path, 'w') as f:
-        f.write(page)
+        f.write(add_viewer(add_referral(page)))
     print(f'{len(page) / 1e6:.2f} MB -> {out_path}')
     if site_dir:
         update_site_index(site_dir, cfg)
@@ -1377,6 +1506,14 @@ def main(config_path):
 if __name__ == '__main__':
     if len(sys.argv) == 3 and sys.argv[1] == '--index':   # rewrite <site_dir>/index.html from <site_dir>/pages.json
         write_site_index(os.path.expanduser(sys.argv[2]))
+    elif len(sys.argv) == 3 and sys.argv[1] == '--referral':   # add the referral card to every page already in <site_dir>
+        for name in sorted(os.listdir(os.path.expanduser(sys.argv[2]))):
+            if name.endswith('.html'):
+                f = os.path.join(os.path.expanduser(sys.argv[2]), name)
+                text = open(f).read()
+                if add_viewer(add_referral(text)) != text:
+                    open(f, 'w').write(add_viewer(add_referral(text)))
+                    print('added to', name)
     elif len(sys.argv) != 2:
         sys.exit(__doc__)
     else:

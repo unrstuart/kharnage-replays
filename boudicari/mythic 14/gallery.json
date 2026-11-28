@@ -97,7 +97,7 @@
   "page": "boudicari-mythic-14.html",
   "category": "Incursion",
   "group": "Boudicari Incursion",
-  "group_label": "Kharn, Lav, Abby",
+  "group_label": "Mythic Tier 14: Kharn, Lav, Abby",
   "group_order": 14,
   "alt_token": {
     "replays": [
@@ -113,7 +113,8 @@
     "label": "Second token",
     "heading": "Second token",
     "badges": false,
-    "note": "These battles were played on a second incursion token. On that token, Kh\u00e2rn got a Crit Reduction, then Abaddon got one."
+    "note": "These battles were played on a second incursion token. On that token, Khârn got a Crit Reduction, then Abaddon got one."
   },
-  "intro": "This run uses two tokens. The second token's replays are below the first playthrough."
+  "intro": "This run uses two tokens. The second token's replays are below the first playthrough.",
+  "group_text": "This is a full clear of the incursion. Due to summons, blocks, and crits, some of the battles may play out differently. Check each replay before entering the battle. As more stable replays with the same characters come in, I'll update the replaylist. In particular, I'm working on a walkthrough that does not use summons in order to minimize randomness."
 }

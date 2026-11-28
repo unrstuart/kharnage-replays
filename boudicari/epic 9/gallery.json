@@ -75,5 +75,6 @@
   "category": "Incursion",
   "group": "Boudicari Incursion",
   "group_label": "Epic Tier 9",
-  "group_order": 9
+  "group_order": 9,
+  "group_text": "This is a raidable path through the incursion, not a full clear. It relies on summoners for distractions, Rotbone for healing, and Kharn for cleaning up."
 }

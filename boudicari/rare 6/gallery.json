@@ -79,5 +79,6 @@
   "category": "Incursion",
   "group": "Boudicari Incursion",
   "group_label": "Rare Tier 6",
-  "group_order": 6
+  "group_order": 6,
+  "group_text": "This is a raidable path through the incursion, not a full clear. With the exception of Nauseous Rotbone, it uses only campaign characters."
 }

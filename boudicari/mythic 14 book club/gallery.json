@@ -92,7 +92,7 @@
   "page": "boudicari-mythic-14-book-club.html",
   "category": "Incursion",
   "group": "Boudicari Incursion",
-  "group_label": "The Book Club",
+  "group_label": "Mythic Tier 14: The Book Club",
   "group_order": 15,
   "alt_token": {
     "replays": [
@@ -110,5 +110,6 @@
     "badges": false,
     "note": "These battles were played on a second incursion token. On that token, the party took Summon: Pink Horrors twice."
   },
-  "intro": "This run uses two tokens. The second token's replays are below the first playthrough."
+  "intro": "This run uses two tokens. The second token's replays are below the first playthrough.",
+  "group_text": "This is a full clear of the incursion. There are some runs where a block or crit factors into the outcome. As more stable runs appear, I'll update the replaylist."
 }

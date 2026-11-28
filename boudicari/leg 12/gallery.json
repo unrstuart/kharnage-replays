@@ -110,10 +110,11 @@
     ],
     "label": "Second token",
     "heading": "Second token",
-    "note": "These battles were played on a second incursion token. On that token, Kh\u00e2rn got a Crit Reduction, then Abaddon got one.",
+    "note": "These battles were played on a second incursion token. On that token, Khârn got a Crit Reduction, then Abaddon got one.",
     "badges": false
   },
   "group": "Boudicari Incursion",
   "group_label": "Legendary Tier 12",
-  "group_order": 12
+  "group_order": 12,
+  "group_text": "This is a full clear of the incursion. The abilities probably don't need to be so high."
 }
