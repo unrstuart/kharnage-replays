@@ -73,6 +73,7 @@
  },
  "boudicari-epic-9.html": {
   "author": "Kharnage",
+  "banner": "<div class=\"banner\" hidden data-until=\"2026-12-09T00:00:00Z\" data-from=\"2026-12-02T00:00:00Z\" data-code=\"KHARNICARI\" title=\"Click to copy the code\">In-Game Code: <b>KHARNICARI</b>. Valid until December 8th, 2026 <span class=\"copied\" hidden>(copied!)</span><span class=\"pill\"><span class=\"rw\">10x<span class=\"sh\"><img src=\"assets/img/837670d29d4a24fd.png\" alt=\"\"><img class=\"sp\" src=\"assets/img/578675d7a5b97df1.png\" alt=\"\"></span></span><span class=\"rw\">25x<img src=\"assets/img/2db17231f40e6806.png\" alt=\"\"></span></span></div><script>document.querySelectorAll(\".banner\").forEach(function(b){if(Date.now()>=Date.parse(b.dataset.until)||(b.dataset.from&&Date.now()<Date.parse(b.dataset.from))){b.remove();return}b.hidden=false;var u=b.querySelector(\".until\");try{u.textContent=new Date(b.dataset.until).toLocaleString(undefined,{dateStyle:\"long\",timeStyle:\"long\"})}catch(e){}b.addEventListener(\"click\",function(){var c=b.dataset.code,m=b.querySelector(\".copied\");function ok(){m.hidden=false;setTimeout(function(){m.hidden=true},1500)}function fb(){var t=document.createElement(\"textarea\");t.value=c;document.body.appendChild(t);t.select();try{if(document.execCommand(\"copy\"))ok()}catch(e){}t.remove()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(ok,fb)}else fb()})})</script>",
   "category": "Incursion",
   "group": "Boudicari Incursion",
   "group_label": "Epic Tier 9",
@@ -99,6 +100,7 @@
  },
  "boudicari-legendary-12.html": {
   "author": "Kharnage",
+  "banner": "<div class=\"banner\" hidden data-until=\"2026-12-09T00:00:00Z\" data-from=\"2026-12-02T00:00:00Z\" data-code=\"KHARNICARI\" title=\"Click to copy the code\">In-Game Code: <b>KHARNICARI</b>. Valid until December 8th, 2026 <span class=\"copied\" hidden>(copied!)</span><span class=\"pill\"><span class=\"rw\">10x<span class=\"sh\"><img src=\"assets/img/837670d29d4a24fd.png\" alt=\"\"><img class=\"sp\" src=\"assets/img/578675d7a5b97df1.png\" alt=\"\"></span></span><span class=\"rw\">25x<img src=\"assets/img/2db17231f40e6806.png\" alt=\"\"></span></span></div><script>document.querySelectorAll(\".banner\").forEach(function(b){if(Date.now()>=Date.parse(b.dataset.until)||(b.dataset.from&&Date.now()<Date.parse(b.dataset.from))){b.remove();return}b.hidden=false;var u=b.querySelector(\".until\");try{u.textContent=new Date(b.dataset.until).toLocaleString(undefined,{dateStyle:\"long\",timeStyle:\"long\"})}catch(e){}b.addEventListener(\"click\",function(){var c=b.dataset.code,m=b.querySelector(\".copied\");function ok(){m.hidden=false;setTimeout(function(){m.hidden=true},1500)}function fb(){var t=document.createElement(\"textarea\");t.value=c;document.body.appendChild(t);t.select();try{if(document.execCommand(\"copy\"))ok()}catch(e){}t.remove()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(ok,fb)}else fb()})})</script>",
   "category": "Incursion",
   "group": "Boudicari Incursion",
   "group_label": "Legendary Tier 12",
@@ -125,6 +127,7 @@
  },
  "boudicari-mythic-14-book-club.html": {
   "author": "Kharnage",
+  "banner": "<div class=\"banner\" hidden data-until=\"2026-12-09T00:00:00Z\" data-from=\"2026-12-02T00:00:00Z\" data-code=\"KHARNICARI\" title=\"Click to copy the code\">In-Game Code: <b>KHARNICARI</b>. Valid until December 8th, 2026 <span class=\"copied\" hidden>(copied!)</span><span class=\"pill\"><span class=\"rw\">10x<span class=\"sh\"><img src=\"assets/img/837670d29d4a24fd.png\" alt=\"\"><img class=\"sp\" src=\"assets/img/578675d7a5b97df1.png\" alt=\"\"></span></span><span class=\"rw\">25x<img src=\"assets/img/2db17231f40e6806.png\" alt=\"\"></span></span></div><script>document.querySelectorAll(\".banner\").forEach(function(b){if(Date.now()>=Date.parse(b.dataset.until)||(b.dataset.from&&Date.now()<Date.parse(b.dataset.from))){b.remove();return}b.hidden=false;var u=b.querySelector(\".until\");try{u.textContent=new Date(b.dataset.until).toLocaleString(undefined,{dateStyle:\"long\",timeStyle:\"long\"})}catch(e){}b.addEventListener(\"click\",function(){var c=b.dataset.code,m=b.querySelector(\".copied\");function ok(){m.hidden=false;setTimeout(function(){m.hidden=true},1500)}function fb(){var t=document.createElement(\"textarea\");t.value=c;document.body.appendChild(t);t.select();try{if(document.execCommand(\"copy\"))ok()}catch(e){}t.remove()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(ok,fb)}else fb()})})</script>",
   "category": "Incursion",
   "group": "Boudicari Incursion",
   "group_label": "Mythic Tier 14: The Book Club",
@@ -151,6 +154,7 @@
  },
  "boudicari-mythic-14.html": {
   "author": "Kharnage",
+  "banner": "<div class=\"banner\" hidden data-until=\"2026-12-09T00:00:00Z\" data-from=\"2026-12-02T00:00:00Z\" data-code=\"KHARNICARI\" title=\"Click to copy the code\">In-Game Code: <b>KHARNICARI</b>. Valid until December 8th, 2026 <span class=\"copied\" hidden>(copied!)</span><span class=\"pill\"><span class=\"rw\">10x<span class=\"sh\"><img src=\"assets/img/837670d29d4a24fd.png\" alt=\"\"><img class=\"sp\" src=\"assets/img/578675d7a5b97df1.png\" alt=\"\"></span></span><span class=\"rw\">25x<img src=\"assets/img/2db17231f40e6806.png\" alt=\"\"></span></span></div><script>document.querySelectorAll(\".banner\").forEach(function(b){if(Date.now()>=Date.parse(b.dataset.until)||(b.dataset.from&&Date.now()<Date.parse(b.dataset.from))){b.remove();return}b.hidden=false;var u=b.querySelector(\".until\");try{u.textContent=new Date(b.dataset.until).toLocaleString(undefined,{dateStyle:\"long\",timeStyle:\"long\"})}catch(e){}b.addEventListener(\"click\",function(){var c=b.dataset.code,m=b.querySelector(\".copied\");function ok(){m.hidden=false;setTimeout(function(){m.hidden=true},1500)}function fb(){var t=document.createElement(\"textarea\");t.value=c;document.body.appendChild(t);t.select();try{if(document.execCommand(\"copy\"))ok()}catch(e){}t.remove()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(ok,fb)}else fb()})})</script>",
   "category": "Incursion",
   "group": "Boudicari Incursion",
   "group_label": "Mythic Tier 14: Kharn, Lav, Abby",
@@ -177,6 +181,7 @@
  },
  "boudicari-rare-6.html": {
   "author": "Kharnage",
+  "banner": "<div class=\"banner\" hidden data-until=\"2026-12-09T00:00:00Z\" data-from=\"2026-12-02T00:00:00Z\" data-code=\"KHARNICARI\" title=\"Click to copy the code\">In-Game Code: <b>KHARNICARI</b>. Valid until December 8th, 2026 <span class=\"copied\" hidden>(copied!)</span><span class=\"pill\"><span class=\"rw\">10x<span class=\"sh\"><img src=\"assets/img/837670d29d4a24fd.png\" alt=\"\"><img class=\"sp\" src=\"assets/img/578675d7a5b97df1.png\" alt=\"\"></span></span><span class=\"rw\">25x<img src=\"assets/img/2db17231f40e6806.png\" alt=\"\"></span></span></div><script>document.querySelectorAll(\".banner\").forEach(function(b){if(Date.now()>=Date.parse(b.dataset.until)||(b.dataset.from&&Date.now()<Date.parse(b.dataset.from))){b.remove();return}b.hidden=false;var u=b.querySelector(\".until\");try{u.textContent=new Date(b.dataset.until).toLocaleString(undefined,{dateStyle:\"long\",timeStyle:\"long\"})}catch(e){}b.addEventListener(\"click\",function(){var c=b.dataset.code,m=b.querySelector(\".copied\");function ok(){m.hidden=false;setTimeout(function(){m.hidden=true},1500)}function fb(){var t=document.createElement(\"textarea\");t.value=c;document.body.appendChild(t);t.select();try{if(document.execCommand(\"copy\"))ok()}catch(e){}t.remove()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(ok,fb)}else fb()})})</script>",
   "category": "Incursion",
   "group": "Boudicari Incursion",
   "group_label": "Rare Tier 6",

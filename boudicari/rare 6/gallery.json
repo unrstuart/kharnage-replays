@@ -80,5 +80,22 @@
   "group": "Boudicari Incursion",
   "group_label": "Rare Tier 6",
   "group_order": 6,
-  "group_text": "This is a raidable path through the incursion, not a full clear. With the exception of Nauseous Rotbone, it uses only campaign characters."
+  "group_text": "This is a raidable path through the incursion, not a full clear. With the exception of Nauseous Rotbone, it uses only campaign characters.",
+  "banner": {
+    "text": "In-Game Code: ",
+    "code": "KHARNICARI",
+    "from": "2026-12-02T00:00:00Z",
+    "until": "2026-12-09T00:00:00Z",
+    "until_label": "Valid until December 8th, 2026",
+    "rewards": [
+      {
+        "portrait": "darkaSternguard",
+        "label": "10x"
+      },
+      {
+        "sprite": "stamina.png",
+        "label": "25x"
+      }
+    ]
+  }
 }

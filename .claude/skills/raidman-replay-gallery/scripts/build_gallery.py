@@ -68,7 +68,7 @@ NOTICE_CSS = (".low-label{margin:0 0 10px;text-align:center;font-weight:700;lett
               ".notice i{display:inline-block;width:24px;height:20px;margin-right:5px;vertical-align:-4px;"
               "background-size:contain;background-repeat:no-repeat;background-position:center}")
 BANNER_CSS = (".banner{margin:0 0 20px;padding:12px 18px;border:1px solid var(--accent);border-radius:var(--radius);background:var(--card);font-size:17px;text-align:center}"
-              ".banner[hidden],.banner .copied[hidden]{display:none}.banner{cursor:pointer}.banner .pill{display:flex;width:fit-content;align-items:center;gap:10px;margin:8px auto 0;padding:2px 12px 2px 6px;vertical-align:middle;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.06);font-size:14px;font-weight:600}.banner .rw{display:inline-flex;align-items:center;gap:4px}.banner .sh{position:relative;display:inline-block;width:30px;height:27px}.banner .sh img{position:absolute}.banner .sh img:first-child{inset:0;width:100%;height:100%}.banner .sh .sp{width:18px;height:18px;left:6px;top:4.5px;border-radius:50%}.banner .rw>img{width:22px;height:22px;object-fit:contain}.banner .copied{color:var(--accent)}.banner b{color:var(--accent);letter-spacing:.06em}")
+              ".banner[hidden],.banner .copied[hidden]{display:none}.banner{cursor:pointer}.banner .pill{display:flex;width:fit-content;align-items:center;gap:22px;margin:8px auto 0;padding:2px 14px;vertical-align:middle;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.06);font-size:14px;font-weight:600}.banner .rw{display:inline-flex;align-items:center;gap:4px}.banner .sh{position:relative;display:inline-block;width:30px;height:27px}.banner .sh img,.banner .sh i{position:absolute}.banner .sh>:first-child{inset:0;width:100%;height:100%}.banner .sh .sp{width:18px;height:18px;left:6px;top:4.5px;border-radius:50%}.banner .rw>img,.banner .rw>i{width:22px;height:22px;object-fit:contain}.banner .copied{color:var(--accent)}.banner b{color:var(--accent);letter-spacing:.06em}")
 REFERRAL_CODE = 'DUG-38-VAT'
 REFERRAL_CSS = (
     '/*ref*/.referral{margin:0 0 20px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);max-width:420px}'
@@ -1189,11 +1189,12 @@ def build_page(cfg, replays_dir, assets_dir, csv_path, out_dir):
                 icon = f'<img src="{src}" alt="">' if src else ''
             if not icon:
                 print('no sprite for banner reward:', r)
-            pills += f'<span class="rw">{icon}{html.escape(r["label"])}</span>'
+            pills += f'<span class="rw">{html.escape(r["label"])}{icon}</span>'
         pills = f'<span class="pill">{pills}</span>' if pills else ''
-        banner = (f'<div class="banner" hidden data-until="{b["until"]}" data-code="{html.escape(b.get("code", ""))}" title="Click to copy the code">{html.escape(b["text"])}<b>{html.escape(b.get("code", ""))}</b>. '
-                  f'Live Until <span class="until">{when:%B} {when.day}, {when.year} {when:%H:%M:%S} UTC</span> <span class="copied" hidden>(copied!)</span>{pills}</div>'
-                  '<script>document.querySelectorAll(".banner").forEach(function(b){if(Date.now()>=Date.parse(b.dataset.until)){b.remove();return}b.hidden=false;var u=b.querySelector(".until");try{u.textContent=new Date(b.dataset.until).toLocaleString(undefined,{dateStyle:"long",timeStyle:"long"})}catch(e){}b.addEventListener("click",function(){var c=b.dataset.code,m=b.querySelector(".copied");function ok(){m.hidden=false;setTimeout(function(){m.hidden=true},1500)}function fb(){var t=document.createElement("textarea");t.value=c;document.body.appendChild(t);t.select();try{if(document.execCommand("copy"))ok()}catch(e){}t.remove()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(ok,fb)}else fb()})})</script>')
+        banner = (f'<div class="banner" hidden data-until="{b["until"]}" data-from="{b.get("from", "")}" data-code="{html.escape(b.get("code", ""))}" title="Click to copy the code">{html.escape(b["text"])}<b>{html.escape(b.get("code", ""))}</b>. '
+                  + (html.escape(b['until_label']) if b.get('until_label') else f'Live Until <span class="until">{when:%B} {when.day}, {when.year} {when:%H:%M:%S} UTC</span>')
+                  + f' <span class="copied" hidden>(copied!)</span>{pills}</div>'
+                  '<script>document.querySelectorAll(".banner").forEach(function(b){if(Date.now()>=Date.parse(b.dataset.until)||(b.dataset.from&&Date.now()<Date.parse(b.dataset.from))){b.remove();return}b.hidden=false;var u=b.querySelector(".until");try{u.textContent=new Date(b.dataset.until).toLocaleString(undefined,{dateStyle:"long",timeStyle:"long"})}catch(e){}b.addEventListener("click",function(){var c=b.dataset.code,m=b.querySelector(".copied");function ok(){m.hidden=false;setTimeout(function(){m.hidden=true},1500)}function fb(){var t=document.createElement("textarea");t.value=c;document.body.appendChild(t);t.select();try{if(document.execCommand("copy"))ok()}catch(e){}t.remove()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(ok,fb)}else fb()})})</script>')
     page = (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{page_title}</title>'
@@ -1211,6 +1212,7 @@ def build_page(cfg, replays_dir, assets_dir, csv_path, out_dir):
     battle_count = (sum(1 for _, _, card in cards + alt_cards if not card.startswith(('<div class="card powerups"', '<div class="card distractions')))
                     + sum(len(v) for v in failed.values()))
     cfg['_roster'] = roster_html
+    cfg['_banner'] = banner
     cfg['_meta'] = {'replays': battle_count, 'recorded': max((recorded_at(replays[i]) for i in latest.values()), default=0)}
     print(f'{battle_count} replays ({skipped} earlier attempts at the same battle left out)')
     if failed:
@@ -1355,7 +1357,7 @@ def update_site_index(site_dir, cfg):
     meta = cfg.get('_meta', {})
     pages[cfg['page']] = {'page': cfg['page'], 'title': cfg['title'], 'author': cfg.get('author', ''),
                           'category': cfg.get('category', ''), 'replays': meta.get('replays', 0), 'recorded': meta.get('recorded', 0),
-                          'icons': cfg.get('_index_icons', []), 'roster': cfg.get('_roster', ''),
+                          'icons': cfg.get('_index_icons', []), 'roster': cfg.get('_roster', ''), 'banner': cfg.get('_banner', ''),
                           'group': cfg.get('group', ''), 'group_text': cfg.get('group_text', ''), 'group_label': cfg.get('group_label', ''), 'group_order': cfg.get('group_order', 0)}
     with open(path, 'w') as f:
         json.dump(pages, f, indent=1, sort_keys=True)
@@ -1387,7 +1389,8 @@ def write_group_page(site_dir, name, members):
         + (f'<p class="blurb">{html.escape(p["group_text"])}</p>' if p.get('group_text') else '')
         + (f'<div class="roster-box"><div class="team">{imgs_to_backgrounds(p["roster"])}</div></div>' if p.get('roster') else '') + '</a>'
         for p in members)
-    css = PAGE_CSS + (
+    banner = next((p['banner'] for p in members if p.get('banner')), '')   # a time-limited code shown on every page of the group
+    css = PAGE_CSS + BANNER_CSS + (
         '.list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:20px}'
         '.entry{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--card);border:1px solid var(--border);'
         'border-radius:var(--radius);padding:14px 18px;color:inherit;text-decoration:none;transition:border-color .15s}'
@@ -1399,7 +1402,7 @@ def write_group_page(site_dir, name, members):
     page = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(name)}</title>'
             '<link rel="stylesheet" href="assets/fonts.css">'
-            f'<style>{css}</style></head><body><main><header><a class="back" href="index.html">&larr; All replays</a>'
+            f'<style>{css}</style></head><body><main>{imgs_to_backgrounds(banner)}<header><a class="back" href="index.html">&larr; All replays</a>'
             f'<h1>{html.escape(name)}</h1></header><div class="list">{cards}</div></main></body></html>')
     with open(os.path.join(site_dir, group_slug(name) + '.html'), 'w') as f:
         f.write(add_referral(page))
@@ -1491,6 +1494,7 @@ def main(config_path):
                 data, mime = image_bytes(os.path.join(work_dir, src), src.split('/')[0])
                 return f'{match.group(1)}assets/img/{store_site_image(site_dir, data, mime)}"'
             cfg['_roster'] = re.sub(r'(<img\b[^>]*?src=")([^"]*)"', site_img, cfg.get('_roster', ''))
+            cfg['_banner'] = re.sub(r'(<img\b[^>]*?src=")([^"]*)"', site_img, cfg.get('_banner', ''))
             cfg['_index_icons'] = [[re.sub(r'(<img\b[^>]*?src=")([^"]*)"', site_img, f) for f in row] for row in cfg.get('_index_icons', [])]
     out_dir = site_dir or path('out_dir')
     os.makedirs(out_dir, exist_ok=True)

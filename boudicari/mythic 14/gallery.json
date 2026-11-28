@@ -116,5 +116,22 @@
     "note": "These battles were played on a second incursion token. On that token, Khârn got a Crit Reduction, then Abaddon got one."
   },
   "intro": "This run uses two tokens. The second token's replays are below the first playthrough.",
-  "group_text": "This is a full clear of the incursion. Due to summons, blocks, and crits, some of the battles may play out differently. Check each replay before entering the battle. As more stable replays with the same characters come in, I'll update the replaylist. In particular, I'm working on a walkthrough that does not use summons in order to minimize randomness."
+  "group_text": "This is a full clear of the incursion. Due to summons, blocks, and crits, some of the battles may play out differently. Check each replay before entering the battle. As more stable replays with the same characters come in, I'll update the replaylist. In particular, I'm working on a walkthrough that does not use summons in order to minimize randomness.",
+  "banner": {
+    "text": "In-Game Code: ",
+    "code": "KHARNICARI",
+    "from": "2026-12-02T00:00:00Z",
+    "until": "2026-12-09T00:00:00Z",
+    "until_label": "Valid until December 8th, 2026",
+    "rewards": [
+      {
+        "portrait": "darkaSternguard",
+        "label": "10x"
+      },
+      {
+        "sprite": "stamina.png",
+        "label": "25x"
+      }
+    ]
+  }
 }
