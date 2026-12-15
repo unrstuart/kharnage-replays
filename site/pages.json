@@ -1,4 +1,30 @@
 {
+ "anuphet-quest.html": {
+  "author": "Kharnage",
+  "banner": "",
+  "category": "",
+  "group": "",
+  "group_label": "",
+  "group_order": 0,
+  "group_text": "",
+  "icons": [
+   [
+    "<span class=\"ic\" title=\"\"><span class=\"art\"><img class=\"round\" src=\"assets/img/176b3627dff1d2a1.png\"></span><span class=\"cap\">&nbsp;</span></span>",
+    "<span class=\"ic\" title=\"M1\"><span class=\"art\"><div class=\"reward upgrade\" title=\"upgHpM004 (1/6)\"><img class=\"up-bg\" src=\"assets/img/5a5e3ca6ac6881bb.png\"><img class=\"up-icon\" src=\"assets/img/b0f17123850f33e0.png\"><img class=\"up-frame\" src=\"assets/img/15a69283f459768c.png\"></div></span><span class=\"cap\">M1</span></span>",
+    "<span class=\"ic\" title=\"L2\"><span class=\"art\"><div class=\"reward upgrade\" title=\"upgDmgL204 (3/4)\"><img class=\"up-bg\" src=\"assets/img/5a5e3ca6ac6881bb.png\"><img class=\"up-icon\" src=\"assets/img/48f384d27af46faa.png\"><img class=\"up-frame\" src=\"assets/img/4e602ad8e5918437.png\"></div></span><span class=\"cap\">L2</span></span>"
+   ],
+   [
+    "<img class=\"mini\" style=\"width:28px;height:28px\" title=\"Necrons\" src=\"assets/img/f241534f1a68d8db.png\">",
+    "<span class=\"vs\">vs.</span>",
+    "<img class=\"mini\" style=\"width:28px;height:28px\" title=\"AdeptusMechanicus\" src=\"assets/img/1520425c0ea6c21b.png\">"
+   ]
+  ],
+  "page": "anuphet-quest.html",
+  "recorded": 639360838140278960,
+  "replays": 17,
+  "roster": "<div class=\"unit\"><div class=\"stars\" title=\"star level 14\"><img class=\"wings\" src=\"assets/img/6a6eb037f05f5868.png\"></div><div class=\"pic\"><img class=\"halo-5\" src=\"assets/img/176b3627dff1d2a1.png\" alt=\"necroOverlord\" title=\"necroOverlord\"><img class=\"rank\" src=\"assets/img/aed517f51bd97f1a.png\" alt=\"rank 20\" title=\"rank 20\"></div><div class=\"abilities\"><div class=\"ability\"><img src=\"assets/img/d3cc653cadaa6ef7.png\" alt=\"ResurrectionOrb\" title=\"ResurrectionOrb\"><span title=\"active ability level\">65</span></div><div class=\"ability\"><img src=\"assets/img/49d9ab114ad41b4f.png\" alt=\"MyWillBeDoneOverlord\" title=\"MyWillBeDoneOverlord\"><span title=\"passive ability level\">65</span></div></div></div><div class=\"unit\"><div class=\"stars\" title=\"star level 8\"><img src=\"assets/img/1f4b9edcd370148c.png\"><img src=\"assets/img/1f4b9edcd370148c.png\"><img src=\"assets/img/1f4b9edcd370148c.png\"></div><div class=\"pic\"><img class=\"halo-4\" src=\"assets/img/af1c8625f34270f7.png\" alt=\"necroWarden\" title=\"necroWarden\"><img class=\"rank\" src=\"assets/img/ce296136f0dc99bc.png\" alt=\"rank 16\" title=\"rank 16\"></div><div class=\"abilities\"><div class=\"ability\"><img src=\"assets/img/7cd5967e98af34a4.png\" alt=\"AdaptiveStrategy\" title=\"AdaptiveStrategy\"><span title=\"active ability level\">47</span></div><div class=\"ability\"><img src=\"assets/img/2e86ed928b53bbf4.png\" alt=\"RelentlessMarch\" title=\"RelentlessMarch\"><span title=\"passive ability level\">47</span></div></div></div><div class=\"unit\"><div class=\"stars\" title=\"star level 8\"><img src=\"assets/img/1f4b9edcd370148c.png\"><img src=\"assets/img/1f4b9edcd370148c.png\"><img src=\"assets/img/1f4b9edcd370148c.png\"></div><div class=\"pic\"><img class=\"halo-4\" src=\"assets/img/57e90a2ab3cbde6b.png\" alt=\"necroDestroyer\" title=\"necroDestroyer\"><img class=\"rank\" src=\"assets/img/f05934e76596a3a0.png\" alt=\"rank 17\" title=\"rank 17\"></div><div class=\"abilities\"><div class=\"ability\"><img src=\"assets/img/58eb62214d6adcd9.png\" alt=\"MultiThreatEliminator\" title=\"MultiThreatEliminator\"><span title=\"active ability level\">50</span></div><div class=\"ability\"><img src=\"assets/img/a3b5daf34ef6f16e.png\" alt=\"InescapableDeath\" title=\"InescapableDeath\"><span title=\"passive ability level\">50</span></div></div></div><div class=\"unit\"><div class=\"stars\" title=\"star level 8\"><img src=\"assets/img/1f4b9edcd370148c.png\"><img src=\"assets/img/1f4b9edcd370148c.png\"><img src=\"assets/img/1f4b9edcd370148c.png\"></div><div class=\"pic\"><img class=\"halo-3\" src=\"assets/img/5875c663ab3f07c1.png\" alt=\"necroPlasmancer\" title=\"necroPlasmancer\"><img class=\"rank\" src=\"assets/img/8fadba5b5c4ebca1.png\" alt=\"rank 6\" title=\"rank 6\"></div><div class=\"abilities\"><div class=\"ability\"><img src=\"assets/img/ee05112974f7ebc7.png\" alt=\"HarbingerOfDestruction\" title=\"HarbingerOfDestruction\"><span title=\"active ability level\">35</span></div><div class=\"ability\"><img src=\"assets/img/433c6a6f82ab3485.png\" alt=\"LivingLightning\" title=\"LivingLightning\"><span title=\"passive ability level\">35</span></div></div></div><div class=\"unit\"><div class=\"stars\" title=\"star level 11\"><img src=\"assets/img/31f26016ffc6a734.png\"></div><div class=\"pic\"><img class=\"halo-5\" src=\"assets/img/61189c943c6abe05.png\" alt=\"necroSpyder\" title=\"necroSpyder\"><img class=\"rank\" src=\"assets/img/f05934e76596a3a0.png\" alt=\"rank 17\" title=\"rank 17\"></div><div class=\"abilities\"><div class=\"ability\"><img src=\"assets/img/3f973e027345eaa9.png\" alt=\"ScarabHive\" title=\"ScarabHive\"><span title=\"active ability level\">50</span></div><div class=\"ability\"><img src=\"assets/img/83e325593de3d2a4.png\" alt=\"FabricatorClawArray\" title=\"FabricatorClawArray\"><span title=\"passive ability level\">50</span></div></div></div>",
+  "title": "Anuphet's Quest"
+ },
  "biovore-13-minimal-investment.html": {
   "author": "Kharnage",
   "category": "Incursion",

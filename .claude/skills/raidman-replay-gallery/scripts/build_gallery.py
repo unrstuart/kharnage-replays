@@ -361,13 +361,15 @@ def load_unit_facts(gameconfig_path):
     return facts
 
 
-def check_objective(objective, lineup, facts):
+def check_objective(objective, lineup, facts, featured=None):
     """(status, violating unit ids) of a bonus objective against the units deployed. Status is "met", "unmet", or
     "assumed" for the ones that depend on what happens in the battle (damage taken, summons, healing) - those would
     need the replay's event log, so they are taken as met rather than guessed at. A unit missing from the config
     can't be judged and is skipped."""
     kind, target = objective.get('ObjectiveType'), str(objective.get('ObjectiveTarget'))
-    known = [(u, facts[u]) for u in lineup if u in facts]
+    # The max/min hits bonuses look at the friendly units besides the quest's featured character.
+    skip = {featured, f'{featured}_LHE'} if featured and kind in ('MaxHits', 'MinHits') else set()
+    known = [(u, facts[u]) for u in lineup if u in facts and u not in skip]
     bad = {
         'NotTrait': lambda f: target in f['traits'],
         'NotFaction': lambda f: f['faction'] == target,
@@ -904,6 +906,8 @@ def build_page(cfg, replays_dir, assets_dir, csv_path, out_dir):
     roster_seen = {}   # unit id -> [[rank, stars, active, passive, rarity], ...] over the replays shown
     boost = cfg.get('roster_boost') or {}
     lightning_warnings = []
+    # The quest's featured character (the first `unit` icon in index_icons, or `featured_unit`) is not judged by the hits bonuses.
+    featured = cfg.get('featured_unit') or next((i['unit'] for i in cfg.get('index_icons', []) if i.get('unit')), None)
     boost_seen = {}    # same, over the replays named in cfg['roster_boost']['replays'] (kept out of roster_seen)
     low_label = ''
     top = cfg.get('roster_top') or {}   # {"replays": [...], "text": "..."}: those replays' characters get a box above the main roster
@@ -1026,7 +1030,7 @@ def build_page(cfg, replays_dir, assets_dir, csv_path, out_dir):
                                           f'{source_battle["lightningVictory"]} or fewer')
             extra_lineup = [unit for unit, *_ in player_units(extra_data)]
             for objective in (source_battle or {}).get('Objectives', []):
-                status, violators = check_objective(objective, extra_lineup, unit_facts)
+                status, violators = check_objective(objective, extra_lineup, unit_facts, featured)
                 if status == 'unmet' and extra_row['filename'] not in cfg.get('bonuses_confirmed', []):
                     lightning_warnings.append(f'{extra_row["filename"]}: {label} bonus NOT MET ({objective_text(terms, objective)[0]}): {", ".join(violators)}')
         replay_links = ''
@@ -1052,7 +1056,7 @@ def build_page(cfg, replays_dir, assets_dir, csv_path, out_dir):
             lineup = [unit for unit, *_ in replay_units]
             for objective in source_battle['Objectives']:
                 name, description = objective_text(terms, objective)
-                status, violators = check_objective(objective, lineup, unit_facts)
+                status, violators = check_objective(objective, lineup, unit_facts, featured)
                 if status == 'unmet' and row['filename'] in cfg.get('bonuses_confirmed', []):
                     status, violators = 'met', []   # the user saw the game award it: the static unit-facts check is stricter than the game
                 sprite, restriction = objective_icon(sprite_files, objective)
