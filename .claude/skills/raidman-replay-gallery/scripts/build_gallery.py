@@ -237,6 +237,12 @@ h1 .by{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
 .attempts{display:flex;flex-direction:column;gap:10px;padding-top:12px}
 .attempt{display:flex;align-items:center;gap:16px;color:var(--fg);text-decoration:none;border:1px solid var(--border);border-radius:10px;padding:8px 14px}
 .attempt:hover{border-color:#e53935}
+.card.multi .card-title::after{display:none}
+.replay-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:4px 0 12px}
+.replay-links-n{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.replay-pill{color:var(--fg);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.replay-pill:hover{border-color:var(--accent);color:var(--accent)}
+.replay-note{margin:0 0 12px;text-align:center;font-size:13px;line-height:1.5;color:var(--muted)}
 .attempt-n{flex:none;width:84px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ff8a80}
 .attempt .team{flex:1;justify-content:center}
 @media (max-width:540px){.attempt{flex-direction:column;gap:6px}.attempt-n{width:auto}}
@@ -298,7 +304,9 @@ def objective_text(terms, objective):
 TRAIT_ICON_OVERRIDES = {   # trait id -> sprite stem, where the sprite isn't ui_icon_trait_<snake_case>_01
     'TerminatorArmour': 'ui_icon_trait_terminator_amour_01',     # (sic) the game's own spelling
     'MkXGravis': 'ui_icon_trait_mk_gravis_01',                    # the sprite drops the "x"
-    'Psyker': 'ui_icon_trait_psychic_01',                         # inferred: no psyker-named trait icon
+    'SuppressiveFire': 'ui_icon_trait_supressive_fire_01',       # (sic) the game's own spelling
+    'WeaverOfFate': 'ui_icon_trait_weavers_of_fate_01',          # the sprite is plural
+    'Psyker': 'ui_icon_trait_psychic_01',                        # inferred: no psyker-named trait icon
     'FinalJustice': 'ui_icon_uniteffect_final_vengeance',         # inferred: the trait is shown as "Final Vengeance"; no trait icon
 }
 OBJECTIVE_ICONS = {   # objective type -> (sprite stem or None, restriction?)
@@ -913,7 +921,13 @@ def build_page(cfg, replays_dir, assets_dir, csv_path, out_dir):
     distract_cfg = cfg.get('distractions') or {}
     failed = {}          # title -> [replay indexes], oldest first
     failed_content = set()
+    # cfg["replay_groups"] = {"<csv filename>": {"replays": [more csv filenames], "note": "..."}}: one card for that replay's battle with a link
+    # to each take ("Replay 1" is the named one) and the note under them. The extra takes get the same win / turn / bonus checks.
+    groups = cfg.get('replay_groups') or {}
+    grouped = {name for g in groups.values() for name in g.get('replays', [])}
     for i, (row, data) in enumerate(zip(rows, replays)):
+        if row['filename'] in grouped:
+            continue
         if distract_cfg and data.get('BattleResult', {}).get('EndReason') != 'PlayerWon':
             content = hashlib.sha256(json.dumps(data['Messages'], sort_keys=True).encode()).hexdigest()
             if content not in failed_content:
@@ -923,7 +937,7 @@ def build_page(cfg, replays_dir, assets_dir, csv_path, out_dir):
         key = (row['title'], row['filename']) if row['filename'] in variants else (row['title'], None)
         if key not in latest or recorded_at(data) > recorded_at(replays[latest[key]]):
             latest[key] = i
-    skipped = len(rows) - len(latest) - sum(len(v) for v in failed.values())
+    skipped = len(rows) - len(latest) - sum(len(v) for v in failed.values()) - sum(1 for r in rows if r['filename'] in grouped)
     terms = load_terms(cfg.get('i2_path'))
     map_files = {}
     if battles and cfg.get('maps', True):
@@ -1001,6 +1015,37 @@ def build_page(cfg, replays_dir, assets_dir, csv_path, out_dir):
             if turns > int(source_battle['lightningVictory']):
                 lightning_warnings.append(f'{row["filename"]}: {label} took {turns} turns, lightning victory needs '
                                           f'{source_battle["lightningVictory"]} or fewer')
+        group = groups.get(row['filename'])
+        group_rows = [(row, replays[i])] + [(r, replays[j]) for name in (group or {}).get('replays', []) for j, r in enumerate(rows) if r['filename'] == name]
+        for extra_row, extra_data in group_rows[1:]:
+            extra_result = extra_data.get('BattleResult', {}).get('EndReason')
+            if extra_result != 'PlayerWon':
+                lightning_warnings.append(f'{extra_row["filename"]}: {label} did not end in a win ({extra_result})')
+            elif source_battle and source_battle.get('lightningVictory') and player_turns(extra_data) > int(source_battle['lightningVictory']):
+                lightning_warnings.append(f'{extra_row["filename"]}: {label} took {player_turns(extra_data)} turns, lightning victory needs '
+                                          f'{source_battle["lightningVictory"]} or fewer')
+            extra_lineup = [unit for unit, *_ in player_units(extra_data)]
+            for objective in (source_battle or {}).get('Objectives', []):
+                status, violators = check_objective(objective, extra_lineup, unit_facts)
+                if status == 'unmet' and extra_row['filename'] not in cfg.get('bonuses_confirmed', []):
+                    lightning_warnings.append(f'{extra_row["filename"]}: {label} bonus NOT MET ({objective_text(terms, objective)[0]}): {", ".join(violators)}')
+        replay_links = ''
+        team_html = f'<div class="team">{"".join(imgs)}</div>'
+        if group:
+            # Takes with a different line-up (as a set of units) than the first get their own team row, each followed by its own replay buttons.
+            lineups = {}   # frozenset of unit ids -> [team html, [replay numbers]]
+            for n, (r, data_) in enumerate(group_rows, 1):
+                members = player_units(data_)
+                entry = lineups.setdefault(frozenset(u for u, *_ in members), [f'<div class="team">{"".join(unit_html(u, *st) for u, *st in members)}</div>', []])
+                entry[1].append((n, r))
+            pill = lambda n, r: f'<a class="replay-pill" href="{html.escape(r["url"] or "#")}">Replay {n}</a>'
+            note_html = f'<p class="replay-note">{html.escape(group["note"])}</p>' if group.get('note') else ''
+            if len(lineups) == 1:
+                replay_links = (f'<div class="replay-links"><span class="replay-links-n">{len(group_rows)} replays</span>'
+                                + ''.join(pill(n, r) for n, r in next(iter(lineups.values()))[1]) + '</div>' + note_html)
+            else:
+                team_html = ''.join(f'{t}<div class="replay-links">' + ''.join(pill(n, r) for n, r in rs) + '</div>' for t, rs in lineups.values())
+                replay_links = note_html
         bonuses, warning = '', ''
         if source_battle and source_battle.get('Objectives'):
             items, unmet = [], []
@@ -1048,9 +1093,9 @@ def build_page(cfg, replays_dir, assets_dir, csv_path, out_dir):
                                f'<span class="lb-cap">{html.escape(board)} \u00b7 blue: where you deploy \u00b7 yellow: enemy spawns \u00b7 click to close</span></label>')
         # The title link is stretched over the whole card (see .card-title::after) so the card is clickable, while the map
         # thumbnail sits above it as its own control - a link can't contain another interactive element.
-        (alt_cards if alt else cards).append((number + (.25 if suffix else 0), tier and tier[0], f'<div class="card{" tiered tier-%d" % tier[0] if tier else ""}">{map_toggle}'
+        (alt_cards if alt else cards).append((number + (.25 if suffix else 0), tier and tier[0], f'<div class="card{" multi" if group else ""}{" tiered tier-%d" % tier[0] if tier else ""}">{map_toggle}'
             f'<div class="card-head"><div class="head-left">{map_thumb}<a class="card-title" href="{html.escape(row["url"] or "#")}">{html.escape(label)}</a>{token_badge if alt else ""}</div>{warning}{reward}</div>'
-            f'<div class="body"><div class="team">{"".join(imgs)}</div>{bonuses}</div>{map_overlay}</div>'
+            f'<div class="body">{team_html}{replay_links}{bonuses}</div>{map_overlay}</div>'
         ))
         # The power-ups taken since the previous battle of the same run get a card of their own, just before this one.
         if taken:
