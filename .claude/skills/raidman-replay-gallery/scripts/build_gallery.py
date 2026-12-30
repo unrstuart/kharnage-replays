@@ -162,6 +162,7 @@ i{display:block;flex:none;background:center/contain no-repeat}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:'Chakra Petch',ui-sans-serif,system-ui,sans-serif}
 main{max-width:1100px;margin:0 auto;padding:32px 20px 48px}
 header{margin-bottom:24px}
+.lead{margin:12px 0 0;line-height:1.55;font-size:15px}.lead a{color:var(--accent)}
 h1{margin:0;font-size:28px;font-weight:700;letter-spacing:.02em}
 h1 .by{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
 .roster{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:24px;
@@ -241,8 +242,9 @@ h1 .by{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
 .replay-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:4px 0 12px}
 .replay-links-n{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:6px}
 .replay-pill{color:var(--fg);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.replay-pill .bolt{margin-left:5px;vertical-align:-3px}
 .replay-pill:hover{border-color:var(--accent);color:var(--accent)}
-.replay-note{margin:0 0 12px;text-align:center;font-size:13px;line-height:1.5;color:var(--muted)}
+.replay-note{white-space:pre-line;margin:0 0 12px;text-align:center;font-size:13px;line-height:1.5;color:var(--muted)}
 .attempt-n{flex:none;width:84px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ff8a80}
 .attempt .team{flex:1;justify-content:center}
 @media (max-width:540px){.attempt{flex-direction:column;gap:6px}.attempt-n{width:auto}}
@@ -263,7 +265,7 @@ h1 .by{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
 .body{display:flex;flex-direction:column;gap:14px}
 .rows .grid{grid-template-columns:minmax(0,1fr)}
 @media (max-width:640px){.card-head{grid-template-columns:minmax(0,1fr) auto}.card-head .warn{grid-column:1 / -1;grid-row:2;justify-self:center}.card-head .reward,.card-head .reward-text{grid-column:2;grid-row:1}}
-@media (max-width:540px){.grid{grid-template-columns:minmax(0,1fr)}.team{gap:12px 8px}.card{padding:12px 14px 14px}}
+@media (max-width:540px){.card-title{white-space:normal}.grid{grid-template-columns:minmax(0,1fr)}.team{gap:12px 8px}.card{padding:12px 14px 14px}}
 """
 
 
@@ -629,6 +631,15 @@ def player_turns(data):
     return sum(max([1] + list(moves.values())) for moves in segments)
 
 
+def bolt_icon(lightning):
+    """A small lightning bolt for a replay button: gold for a lightning victory, else greyed and struck through."""
+    label = 'Lightning victory' if lightning else 'Not a lightning victory'
+    bolt = f'<path d="M9 1 3 9h4l-1 6 7-9H9z" fill="{"#ffc107" if lightning else "#71717a"}"/>'
+    cross = '' if lightning else '<path d="M2 2 14 14" stroke="#e53935" stroke-width="2.2" stroke-linecap="round"/>'
+    return (f'<svg class="bolt" viewBox="0 0 16 16" width="15" height="15" role="img" aria-label="{label}">'
+            f'<title>{label}</title>{bolt}{cross}</svg>')
+
+
 def player_units(data):
     """[(unit id, rank, star level, active ability level, passive ability level, rarity)] for the recording player's
     units, in the order they were added. Anything the replay doesn't record is None."""
@@ -926,7 +937,7 @@ def build_page(cfg, replays_dir, assets_dir, csv_path, out_dir):
     failed = {}          # title -> [replay indexes], oldest first
     failed_content = set()
     # cfg["replay_groups"] = {"<csv filename>": {"replays": [more csv filenames], "note": "..."}}: one card for that replay's battle with a link
-    # to each take ("Replay 1" is the named one) and the note under them. The extra takes get the same win / turn / bonus checks.
+    # to each take ("Replay 1" is the named one) and the note under them; "lightning_icons": true marks each button with a bolt. The extra takes get the same win / turn / bonus checks.
     groups = cfg.get('replay_groups') or {}
     grouped = {name for g in groups.values() for name in g.get('replays', [])}
     for i, (row, data) in enumerate(zip(rows, replays)):
@@ -1042,7 +1053,16 @@ def build_page(cfg, replays_dir, assets_dir, csv_path, out_dir):
                 members = player_units(data_)
                 entry = lineups.setdefault(frozenset(u for u, *_ in members), [f'<div class="team">{"".join(unit_html(u, *st) for u, *st in members)}</div>', []])
                 entry[1].append((n, r))
-            pill = lambda n, r: f'<a class="replay-pill" href="{html.escape(r["url"] or "#")}">Replay {n}</a>'
+            limit = int((source_battle or {}).get('lightningVictory') or 0) if group.get('lightning_icons') else 0
+            takes = {r['filename']: data_ for r, data_ in group_rows}
+
+            def pill(n, r):
+                icon = ''
+                if limit:
+                    data_ = takes[r['filename']]
+                    won = data_.get('BattleResult', {}).get('EndReason') == 'PlayerWon'
+                    icon = bolt_icon(won and player_turns(data_) <= limit)
+                return f'<a class="replay-pill" href="{html.escape(r["url"] or "#")}">Replay {n}{icon}</a>'
             note_html = f'<p class="replay-note">{html.escape(group["note"])}</p>' if group.get('note') else ''
             if len(lineups) == 1:
                 replay_links = (f'<div class="replay-links"><span class="replay-links-n">{len(group_rows)} replays</span>'
@@ -1244,13 +1264,18 @@ def build_page(cfg, replays_dir, assets_dir, csv_path, out_dir):
                   + (html.escape(b['until_label']) if b.get('until_label') else f'Live Until <span class="until">{when:%B} {when.day}, {when.year} {when:%H:%M:%S} UTC</span>')
                   + f' <span class="copied" hidden>(copied!)</span>{pills}</div>'
                   '<script>document.querySelectorAll(".banner").forEach(function(b){if(Date.now()>=Date.parse(b.dataset.until)||(b.dataset.from&&Date.now()<Date.parse(b.dataset.from))){b.remove();return}b.hidden=false;var u=b.querySelector(".until");try{u.textContent=new Date(b.dataset.until).toLocaleString(undefined,{dateStyle:"long",timeStyle:"long"})}catch(e){}b.addEventListener("click",function(){var c=b.dataset.code,m=b.querySelector(".copied");function ok(){m.hidden=false;setTimeout(function(){m.hidden=true},1500)}function fb(){var t=document.createElement("textarea");t.value=c;document.body.appendChild(t);t.select();try{if(document.execCommand("copy"))ok()}catch(e){}t.remove()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(ok,fb)}else fb()})})</script>')
+    # cfg["lead"]: a paragraph under the title, above everything else; "[words](https://...)" in it becomes a link.
+    lead = ''
+    if cfg.get('lead'):
+        linked = re.sub(r'\[([^\]]+)\]\((https://[^)\s]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', html.escape(cfg['lead']))
+        lead = f'<p class="lead">{linked}</p>'
     page = (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{page_title}</title>'
         '<link rel="preconnect" href="https://fonts.googleapis.com">'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap">'
         f'<style>{PAGE_CSS}{NOTICE_CSS}{BANNER_CSS}{tier_css}{halo_css}</style></head><body><main{" class=rows" if layout == "rows" else ""}>'
-        f'{banner}<header><h1>{html.escape(cfg["title"])}{byline}</h1></header>'
+        f'{banner}<header><h1>{html.escape(cfg["title"])}{byline}</h1>{lead}</header>'
         f'{top_section}'
         f'<section class="roster">{promo}{low_label}<div class="team"{roster_style}>{roster_html}</div>{roster_note}{notice}{intro}</section>'
         f'{extra_section}'

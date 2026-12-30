@@ -397,6 +397,33 @@
   "replays": 15,
   "title": "Reanimator Incursion - Mythic 2"
  },
+ "sisters-extremis-25b.html": {
+  "author": "Kharnage",
+  "banner": "",
+  "category": "Campaign Events - Extremis",
+  "group": "",
+  "group_label": "",
+  "group_order": 0,
+  "group_text": "",
+  "icons": [
+   [
+    "<span class=\"ic\" title=\"Sisters\"><span class=\"art\"><img class=\"plain\" src=\"assets/img/86fd7a54abae79a2.png\"></span><span class=\"cap\">Sisters</span></span>",
+    "<span class=\"ic\" title=\"25B\"><span class=\"art\"><div class=\"reward upgrade\" title=\"upgDmgL001 (1/7)\"><img class=\"up-bg\" src=\"assets/img/a430a698a229d107.png\"><img class=\"up-icon\" src=\"assets/img/de1f3a6ef4020441.png\"><img class=\"up-frame\" src=\"assets/img/8a3bedc849fb5b83.png\"></div></span><span class=\"cap\">25B</span></span>"
+   ],
+   [
+    "<img class=\"mini round\" style=\"width:28px;height:28px\" title=\"worldExecutions\" src=\"assets/img/14d25c099bc8ef37.png\">",
+    "<img class=\"mini round\" style=\"width:28px;height:28px\" title=\"worldEightbound\" src=\"assets/img/8ec65d923f5c1b55.png\">",
+    "<img class=\"mini round\" style=\"width:28px;height:28px\" title=\"worldTerminator\" src=\"assets/img/a7c2e75887a3cab7.png\">",
+    "<img class=\"mini\" style=\"width:28px;height:28px\" title=\"WorldEaters\" src=\"assets/img/7d5eb01c2b35ecae.png\">",
+    "<img class=\"mini\" style=\"width:28px;height:28px\" title=\"BlackLegion\" src=\"assets/img/e91962203ccdbb44.png\">"
+   ]
+  ],
+  "page": "sisters-extremis-25b.html",
+  "recorded": 639342189595905340,
+  "replays": 1,
+  "roster": "<div class=\"unit\"><div class=\"stars\" title=\"star level 10\"><img src=\"assets/img/32f5871d07bc4709.png\"><img src=\"assets/img/32f5871d07bc4709.png\"><img src=\"assets/img/32f5871d07bc4709.png\"><img src=\"assets/img/32f5871d07bc4709.png\"><img src=\"assets/img/32f5871d07bc4709.png\"></div><div class=\"pic\"><img class=\"halo-4\" src=\"assets/img/8ec65d923f5c1b55.png\" alt=\"worldEightbound\" title=\"worldEightbound\"><img class=\"rank\" src=\"assets/img/527c0e12e9ba925f.png\" alt=\"rank 17\" title=\"rank 17\"></div><div class=\"abilities\"><div class=\"ability\"><img src=\"assets/img/c3ee1fb72c342ec7.png\" alt=\"OverwhelmingWrath\" title=\"OverwhelmingWrath\"><span title=\"active ability level\">39</span></div><div class=\"ability\"><img src=\"assets/img/9c872c4ccb2352b8.png\" alt=\"BeaconOfRage\" title=\"BeaconOfRage\"><span title=\"passive ability level\">45</span></div></div></div><div class=\"unit\"><div class=\"stars\" title=\"star level 11\"><img src=\"assets/img/2540a1a113e25f96.png\"></div><div class=\"pic\"><img class=\"halo-5\" src=\"assets/img/84d4b75880780cfc.png\" alt=\"blackPossession\" title=\"blackPossession\"><img class=\"rank\" src=\"assets/img/a9a470cd458cc937.png\" alt=\"rank 19\" title=\"rank 19\"></div><div class=\"abilities\"><div class=\"ability\"><img src=\"assets/img/d2b8c4a1ae85c058.png\" alt=\"Incursion\" title=\"Incursion\"><span title=\"active ability level\">60</span></div><div class=\"ability\"><img src=\"assets/img/41f17853b7290c5c.png\" alt=\"Possession\" title=\"Possession\"><span title=\"passive ability level\">60</span></div></div></div><div class=\"unit\"><div class=\"stars\" title=\"star level 11\"><img src=\"assets/img/2540a1a113e25f96.png\"></div><div class=\"pic\"><img class=\"halo-5\" src=\"assets/img/14d25c099bc8ef37.png\" alt=\"worldExecutions\" title=\"worldExecutions\"><img class=\"rank\" src=\"assets/img/527c0e12e9ba925f.png\" alt=\"rank 17\" title=\"rank 17\"></div><div class=\"abilities\"><div class=\"ability\"><img src=\"assets/img/4acb38269b1156e8.png\" alt=\"MurderousSwing\" title=\"MurderousSwing\"><span title=\"active ability level\">50</span></div><div class=\"ability\"><img src=\"assets/img/b0fde3824a84ce55.png\" alt=\"TrophyTaker\" title=\"TrophyTaker\"><span title=\"passive ability level\">50</span></div></div></div><div class=\"unit\"><div class=\"stars\" title=\"star level 11\"><img src=\"assets/img/2540a1a113e25f96.png\"></div><div class=\"pic\"><img class=\"halo-5\" src=\"assets/img/a7c2e75887a3cab7.png\" alt=\"worldTerminator\" title=\"worldTerminator\"><img class=\"rank\" src=\"assets/img/527c0e12e9ba925f.png\" alt=\"rank 17\" title=\"rank 17\"></div><div class=\"abilities\"><div class=\"ability\"><img src=\"assets/img/6b47843e629447a9.png\" alt=\"BloodyFury\" title=\"BloodyFury\"><span title=\"active ability level\">50</span></div><div class=\"ability\"><img src=\"assets/img/691113ed6d8b3048.png\" alt=\"WrathfulDevotion\" title=\"WrathfulDevotion\"><span title=\"passive ability level\">50</span></div></div></div><div class=\"unit\"><div class=\"stars\" title=\"star level 14\"><img class=\"wings\" src=\"assets/img/be0646e089b587e4.png\"></div><div class=\"pic\"><img class=\"halo-5\" src=\"assets/img/836865ff86acf1a8.png\" alt=\"worldKharn\" title=\"worldKharn\"><img class=\"rank\" src=\"assets/img/a9a470cd458cc937.png\" alt=\"rank 19\" title=\"rank 19\"></div><div class=\"abilities\"><div class=\"ability\"><img src=\"assets/img/a0586e9e196e7fc7.png\" alt=\"KillMaimBurn\" title=\"KillMaimBurn\"><span title=\"active ability level\">60</span></div><div class=\"ability\"><img src=\"assets/img/2e5c413e4fb42e2c.png\" alt=\"TheBetrayer\" title=\"TheBetrayer\"><span title=\"passive ability level\">60</span></div></div></div>",
+  "title": "Sisters Extremis"
+ },
  "zapspitta-quest.html": {
   "author": "Kharnage",
   "category": "",

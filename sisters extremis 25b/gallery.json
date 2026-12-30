@@ -1,0 +1,51 @@
+{
+  "title": "Sisters Extremis",
+  "author": "Kharnage",
+  "lead": "I made this playthrough before the website, so all of the non-challenge battles can be found on my YouTube channel. Here's a [link](https://youtu.be/6oYA0m0UhPc) to the video. For Extremis 25b, see below.",
+  "replays_dir": "~/src/kharnage-replays/sisters extremis 25b",
+  "csv": "~/src/kharnage-replays/sisters extremis 25b/replays.csv",
+  "assets_dir": "~/src/datamine_tacticus/extracted_assets_145_marketing",
+  "i2_path": "~/src/datamine_tacticus/I2Languages_en.1.43.json",
+  "source": {
+    "type": "campaign",
+    "id": "eventExtremis5"
+  },
+  "battle_index_regex": "_(\\d+)$",
+  "layout": "rows",
+  "number_keys": [
+    "battleId"
+  ],
+  "replay_groups": {
+    "1.txt": {
+      "replays": [
+        "2.txt",
+        "3.txt"
+      ],
+      "lightning_icons": true,
+      "note": "All the same opener with slight variations based on the number of summons Archie gets out and where they land.\nThe most important thing: Tarvakh has to crit and kill the first enemy, or the run is ruined. Just restart if he doesn't.\nNext, it's better if you get four bloodletters out instead of three, but you can still manage with three.\nFinally, it's also better if the enginseer dies during the first turn, but if it stays alive, the last replay has a way to handle it.\nEveryone's opening position and position at the end of the first turn is really important.\nReplay 2 takes 5 turns, so it is not a lightning victory."
+    }
+  },
+  "index_icons": [
+    {
+      "sprite": "ui_icon_faction_adeptas_01.png",
+      "label": "Sisters"
+    },
+    {
+      "reward": {
+        "index": 27
+      },
+      "label": "25B"
+    },
+    {
+      "units": "required",
+      "row": 2
+    },
+    {
+      "factions": "playable",
+      "row": 2
+    }
+  ],
+  "site_dir": "~/src/kharnage-replays/site",
+  "page": "sisters-extremis-25b.html",
+  "category": "Campaign Events - Extremis"
+}
